@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { routes } from "@/lib/navigation";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
 };
 
 const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/people", label: "Characters" },
-  { href: "/planets", label: "Planets" },
-  { href: "/starships", label: "Starships" },
-  { href: "/films", label: "Films" },
-  { href: "/species", label: "Species" },
-  { href: "/vehicles", label: "Vehicles" },
+  { href: routes.home(), label: "Home" },
+  { href: routes.people(), label: "Characters" },
+  { href: routes.planets(), label: "Planets" },
+  { href: routes.starships(), label: "Starships" },
+  { href: routes.films(), label: "Films" },
+  { href: routes.species(), label: "Species" },
+  { href: routes.vehicles(), label: "Vehicles" },
 ];
 
 export default function RootLayout({
@@ -43,7 +44,7 @@ export default function RootLayout({
         <header className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 py-4">
             <Link
-              href="/"
+              href={routes.home()}
               className="text-xl font-bold tracking-wider text-sw-yellow"
             >
               STAR WARS

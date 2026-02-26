@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { routes } from "@/lib/navigation";
 import { listSearchParamsCache } from "@/lib/search-params";
 import { extractId, getVehicles } from "@/lib/swapi";
 
@@ -34,7 +35,7 @@ export default async function VehiclesPage({ searchParams }: Props) {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data.results.map((vehicle) => (
-          <Link key={vehicle.url} href={`/vehicles/${extractId(vehicle.url)}`}>
+          <Link key={vehicle.url} href={routes.vehicle({ params: { id: extractId(vehicle.url) } })}>
             <Card className="group h-full transition-colors hover:border-sw-yellow/50 hover:bg-accent">
               <CardHeader>
                 <CardTitle className="text-base group-hover:text-sw-yellow transition-colors">

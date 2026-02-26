@@ -3,6 +3,7 @@ import { DetailField } from "@/components/detail-field";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { routes } from "@/lib/navigation";
 import {
   extractId,
   getFilm,
@@ -31,7 +32,7 @@ export default async function SpeciesDetailPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link
-          href="/species"
+          href={routes.species()}
           className="text-sm text-muted-foreground hover:text-sw-yellow transition-colors"
         >
           &larr; Back to Species
@@ -81,7 +82,7 @@ export default async function SpeciesDetailPage({ params }: Props) {
                 </dt>
                 <dd className="mt-1">
                   <Link
-                    href={`/planets/${extractId(species.homeworld as string)}`}
+                    href={routes.planet({ params: { id: extractId(species.homeworld as string) } })}
                     className="text-sm text-sw-yellow hover:underline"
                   >
                     {homeworld.name}
@@ -98,7 +99,7 @@ export default async function SpeciesDetailPage({ params }: Props) {
                 {films
                   .sort((a, b) => a.episode_id - b.episode_id)
                   .map((film) => (
-                    <Link key={film.url} href={`/films/${extractId(film.url)}`}>
+                    <Link key={film.url} href={routes.film({ params: { id: extractId(film.url) } })}>
                       <Badge
                         variant="secondary"
                         className="hover:bg-sw-yellow/20 transition-colors"
@@ -117,7 +118,7 @@ export default async function SpeciesDetailPage({ params }: Props) {
               <dd className="mt-2 flex flex-wrap gap-1.5">
                 {people.length > 0 ? (
                   people.map((p) => (
-                    <Link key={p.url} href={`/people/${extractId(p.url)}`}>
+                    <Link key={p.url} href={routes.person({ params: { id: extractId(p.url) } })}>
                       <Badge
                         variant="outline"
                         className="hover:bg-sw-yellow/20 transition-colors"

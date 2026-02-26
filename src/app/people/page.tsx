@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { routes } from "@/lib/navigation";
 import { listSearchParamsCache } from "@/lib/search-params";
 import { extractId, getPeople } from "@/lib/swapi";
 
@@ -34,7 +35,7 @@ export default async function PeoplePage({ searchParams }: Props) {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data.results.map((person) => (
-          <Link key={person.url} href={`/people/${extractId(person.url)}`}>
+          <Link key={person.url} href={routes.person({ params: { id: extractId(person.url) } })}>
             <Card className="group h-full transition-colors hover:border-sw-yellow/50 hover:bg-accent">
               <CardHeader>
                 <CardTitle className="text-base group-hover:text-sw-yellow transition-colors">

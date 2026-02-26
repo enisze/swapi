@@ -3,6 +3,7 @@ import { DetailField } from "@/components/detail-field";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { routes } from "@/lib/navigation";
 import { extractId, getFilm, getPerson, getPlanet } from "@/lib/swapi";
 
 type Props = {
@@ -22,7 +23,7 @@ export default async function PersonPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link
-          href="/people"
+          href={routes.people()}
           className="text-sm text-muted-foreground hover:text-sw-yellow transition-colors"
         >
           &larr; Back to Characters
@@ -61,7 +62,7 @@ export default async function PersonPage({ params }: Props) {
               </dt>
               <dd className="mt-1">
                 <Link
-                  href={`/planets/${extractId(person.homeworld)}`}
+                  href={routes.planet({ params: { id: extractId(person.homeworld) } })}
                   className="text-sm text-sw-yellow hover:underline"
                 >
                   {homeworld.name}
@@ -77,7 +78,7 @@ export default async function PersonPage({ params }: Props) {
                 {films
                   .sort((a, b) => a.episode_id - b.episode_id)
                   .map((film) => (
-                    <Link key={film.url} href={`/films/${extractId(film.url)}`}>
+                    <Link key={film.url} href={routes.film({ params: { id: extractId(film.url) } })}>
                       <Badge
                         variant="secondary"
                         className="hover:bg-sw-yellow/20 transition-colors"
@@ -95,7 +96,7 @@ export default async function PersonPage({ params }: Props) {
               <dd className="mt-2 flex flex-wrap gap-1.5">
                 {person.starships.length > 0 ? (
                   person.starships.map((url) => (
-                    <Link key={url} href={`/starships/${extractId(url)}`}>
+                    <Link key={url} href={routes.starship({ params: { id: extractId(url) } })}>
                       <Badge
                         variant="outline"
                         className="hover:bg-sw-yellow/20 transition-colors"

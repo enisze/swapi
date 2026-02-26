@@ -1,65 +1,112 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { extractId, getFilms } from "@/lib/swapi";
 
-export default function Home() {
+const categories = [
+  {
+    title: "Characters",
+    description: "Heroes, villains, and everyone in between",
+    href: "/people",
+    icon: "👤",
+  },
+  {
+    title: "Planets",
+    description: "Worlds across the galaxy",
+    href: "/planets",
+    icon: "🪐",
+  },
+  {
+    title: "Starships",
+    description: "Vessels that travel the stars",
+    href: "/starships",
+    icon: "🚀",
+  },
+  {
+    title: "Films",
+    description: "The saga episodes",
+    href: "/films",
+    icon: "🎬",
+  },
+  {
+    title: "Species",
+    description: "Beings of every kind",
+    href: "/species",
+    icon: "👽",
+  },
+  {
+    title: "Vehicles",
+    description: "Ground and atmospheric craft",
+    href: "/vehicles",
+    icon: "🏎️",
+  },
+];
+
+export default async function Home() {
+  const films = await getFilms();
+  const sortedFilms = films.results.sort((a, b) => a.episode_id - b.episode_id);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-12">
+      <section className="py-12 text-center">
+        <h1 className="mb-4 text-5xl font-bold tracking-widest text-sw-yellow">
+          STAR WARS
+        </h1>
+        <p className="text-lg text-muted-foreground">
+          A long time ago in a galaxy far, far away....
+        </p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Explore the complete Star Wars universe powered by SWAPI
+        </p>
+      </section>
+
+      <section>
+        <h2 className="mb-6 text-2xl font-semibold text-sw-yellow">
+          Explore the Galaxy
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((cat) => (
+            <Link key={cat.href} href={cat.href}>
+              <Card className="group h-full transition-colors hover:border-sw-yellow/50 hover:bg-accent">
+                <CardHeader>
+                  <div className="mb-2 text-3xl">{cat.icon}</div>
+                  <CardTitle className="text-lg group-hover:text-sw-yellow transition-colors">
+                    {cat.title}
+                  </CardTitle>
+                  <CardDescription>{cat.description}</CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section>
+        <h2 className="mb-6 text-2xl font-semibold text-sw-yellow">The Saga</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {sortedFilms.map((film) => (
+            <Link key={film.url} href={`/films/${extractId(film.url)}`}>
+              <Card className="group h-full transition-colors hover:border-sw-yellow/50 hover:bg-accent">
+                <CardHeader>
+                  <p className="text-xs font-medium uppercase tracking-wider text-sw-blue">
+                    Episode {film.episode_id}
+                  </p>
+                  <CardTitle className="text-lg group-hover:text-sw-yellow transition-colors">
+                    {film.title}
+                  </CardTitle>
+                  <CardDescription>
+                    Directed by {film.director} &middot; {film.release_date}
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          ))}
         </div>
-      </main>
+      </section>
     </div>
   );
 }

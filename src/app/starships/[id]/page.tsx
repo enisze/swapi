@@ -3,6 +3,7 @@ import { DetailField } from "@/components/detail-field";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { routes } from "@/lib/navigation";
 import { extractId, getFilm, getPerson, getStarship } from "@/lib/swapi";
 
 type Props = {
@@ -22,7 +23,7 @@ export default async function StarshipPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link
-          href="/starships"
+          href={routes.starships()}
           className="text-sm text-muted-foreground hover:text-sw-yellow transition-colors"
         >
           &larr; Back to Starships
@@ -78,7 +79,7 @@ export default async function StarshipPage({ params }: Props) {
                 {films
                   .sort((a, b) => a.episode_id - b.episode_id)
                   .map((film) => (
-                    <Link key={film.url} href={`/films/${extractId(film.url)}`}>
+                    <Link key={film.url} href={routes.film({ params: { id: extractId(film.url) } })}>
                       <Badge
                         variant="secondary"
                         className="hover:bg-sw-yellow/20 transition-colors"
@@ -97,7 +98,7 @@ export default async function StarshipPage({ params }: Props) {
               <dd className="mt-2 flex flex-wrap gap-1.5">
                 {pilots.length > 0 ? (
                   pilots.map((p) => (
-                    <Link key={p.url} href={`/people/${extractId(p.url)}`}>
+                    <Link key={p.url} href={routes.person({ params: { id: extractId(p.url) } })}>
                       <Badge
                         variant="outline"
                         className="hover:bg-sw-yellow/20 transition-colors"

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DetailField } from "@/components/detail-field";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { routes } from "@/lib/navigation";
 
 import {
   extractId,
@@ -33,7 +34,7 @@ export default async function FilmPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link
-          href="/films"
+          href={routes.films()}
           className="text-sm text-muted-foreground hover:text-sw-yellow transition-colors"
         >
           &larr; Back to Films
@@ -73,7 +74,7 @@ export default async function FilmPage({ params }: Props) {
           <CardContent>
             <div className="flex flex-wrap gap-1.5">
               {characters.map((c) => (
-                <Link key={c.url} href={`/people/${extractId(c.url)}`}>
+                <Link key={c.url} href={routes.person({ params: { id: extractId(c.url) } })}>
                   <Badge
                     variant="outline"
                     className="hover:bg-sw-yellow/20 transition-colors"
@@ -100,7 +101,7 @@ export default async function FilmPage({ params }: Props) {
           <CardContent>
             <div className="flex flex-wrap gap-1.5">
               {planets.map((p) => (
-                <Link key={p.url} href={`/planets/${extractId(p.url)}`}>
+                <Link key={p.url} href={routes.planet({ params: { id: extractId(p.url) } })}>
                   <Badge
                     variant="secondary"
                     className="hover:bg-sw-yellow/20 transition-colors"
@@ -120,7 +121,7 @@ export default async function FilmPage({ params }: Props) {
           <CardContent>
             <div className="flex flex-wrap gap-1.5">
               {starships.map((s) => (
-                <Link key={s.url} href={`/starships/${extractId(s.url)}`}>
+                <Link key={s.url} href={routes.starship({ params: { id: extractId(s.url) } })}>
                   <Badge
                     variant="outline"
                     className="hover:bg-sw-yellow/20 transition-colors"

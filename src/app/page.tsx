@@ -5,43 +5,44 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { routes } from "@/lib/navigation";
 import { extractId, getFilms } from "@/lib/swapi";
 
 const categories = [
   {
     title: "Characters",
     description: "Heroes, villains, and everyone in between",
-    href: "/people",
+    href: routes.people(),
     icon: "👤",
   },
   {
     title: "Planets",
     description: "Worlds across the galaxy",
-    href: "/planets",
+    href: routes.planets(),
     icon: "🪐",
   },
   {
     title: "Starships",
     description: "Vessels that travel the stars",
-    href: "/starships",
+    href: routes.starships(),
     icon: "🚀",
   },
   {
     title: "Films",
     description: "The saga episodes",
-    href: "/films",
+    href: routes.films(),
     icon: "🎬",
   },
   {
     title: "Species",
     description: "Beings of every kind",
-    href: "/species",
+    href: routes.species(),
     icon: "👽",
   },
   {
     title: "Vehicles",
     description: "Ground and atmospheric craft",
-    href: "/vehicles",
+    href: routes.vehicles(),
     icon: "🏎️",
   },
 ];
@@ -89,7 +90,7 @@ export default async function Home() {
         <h2 className="mb-6 text-2xl font-semibold text-sw-yellow">The Saga</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sortedFilms.map((film) => (
-            <Link key={film.url} href={`/films/${extractId(film.url)}`}>
+            <Link key={film.url} href={routes.film({ params: { id: extractId(film.url) } })}>
               <Card className="group h-full transition-colors hover:border-sw-yellow/50 hover:bg-accent">
                 <CardHeader>
                   <p className="text-xs font-medium uppercase tracking-wider text-sw-blue">

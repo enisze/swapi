@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { routes } from "@/lib/navigation";
 import { listSearchParamsCache } from "@/lib/search-params";
 import { extractId, getPlanets } from "@/lib/swapi";
 
@@ -34,7 +35,7 @@ export default async function PlanetsPage({ searchParams }: Props) {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data.results.map((planet) => (
-          <Link key={planet.url} href={`/planets/${extractId(planet.url)}`}>
+          <Link key={planet.url} href={routes.planet({ params: { id: extractId(planet.url) } })}>
             <Card className="group h-full transition-colors hover:border-sw-yellow/50 hover:bg-accent">
               <CardHeader>
                 <CardTitle className="text-base group-hover:text-sw-yellow transition-colors">

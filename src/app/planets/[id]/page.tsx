@@ -3,6 +3,7 @@ import { DetailField } from "@/components/detail-field";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { routes } from "@/lib/navigation";
 import { extractId, getFilm, getPerson, getPlanet } from "@/lib/swapi";
 
 type Props = {
@@ -24,7 +25,7 @@ export default async function PlanetPage({ params }: Props) {
     <div className="space-y-6">
       <div>
         <Link
-          href="/planets"
+          href={routes.planets()}
           className="text-sm text-muted-foreground hover:text-sw-yellow transition-colors"
         >
           &larr; Back to Planets
@@ -75,7 +76,7 @@ export default async function PlanetPage({ params }: Props) {
                 {films
                   .sort((a, b) => a.episode_id - b.episode_id)
                   .map((film) => (
-                    <Link key={film.url} href={`/films/${extractId(film.url)}`}>
+                    <Link key={film.url} href={routes.film({ params: { id: extractId(film.url) } })}>
                       <Badge
                         variant="secondary"
                         className="hover:bg-sw-yellow/20 transition-colors"
@@ -94,7 +95,7 @@ export default async function PlanetPage({ params }: Props) {
               <dd className="mt-2 flex flex-wrap gap-1.5">
                 {residents.length > 0 ? (
                   residents.map((r) => (
-                    <Link key={r.url} href={`/people/${extractId(r.url)}`}>
+                    <Link key={r.url} href={routes.person({ params: { id: extractId(r.url) } })}>
                       <Badge
                         variant="outline"
                         className="hover:bg-sw-yellow/20 transition-colors"

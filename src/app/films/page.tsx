@@ -6,6 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { routes } from "@/lib/navigation";
 import { extractId, getFilms } from "@/lib/swapi";
 
 export default async function FilmsPage() {
@@ -21,7 +22,7 @@ export default async function FilmsPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {films.map((film) => (
-          <Link key={film.url} href={`/films/${extractId(film.url)}`}>
+          <Link key={film.url} href={routes.film({ params: { id: extractId(film.url) } })}>
             <Card className="group h-full transition-colors hover:border-sw-yellow/50 hover:bg-accent">
               <CardHeader>
                 <p className="text-xs font-medium uppercase tracking-wider text-sw-blue">
